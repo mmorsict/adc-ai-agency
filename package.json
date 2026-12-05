@@ -1,0 +1,8 @@
+{
+  "name": "adc-agent-hq",
+  "version": "0.2.1",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
