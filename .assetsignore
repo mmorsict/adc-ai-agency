@@ -1,0 +1,8 @@
+README.md
+wrangler.jsonc
+.assetsignore
+.github/
+docs/
+tests/
+package.json
+package-lock.json
