@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="ADC AI Agency HQ — CEO control center">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>ADC — Agency HQ</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">A</span><div><b>ADC</b><small>AI AGENCY HQ</small></div></div>
+    <div class="header-right"><span class="env">FOUNDATION v0.1</span><button id="installBtn" class="install hidden">Install</button></div>
+  </header>
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow">CEO CONTROL CENTER</p><h1>Company overview</h1><p class="muted">Fondasi awal ADC. Data saat ini bersifat lokal/demonstrasi.</p></div>
+      <div class="status-pill"><i></i> SYSTEM FOUNDATION</div>
+    </section>
+    <section class="stats">
+      <article class="stat"><span>AI AGENTS</span><strong>12</strong><small>Defined in Constitution</small></article>
+      <article class="stat"><span>ACTIVE TASKS</span><strong>0</strong><small>Belum ada backend</small></article>
+      <article class="stat"><span>APPROVALS</span><strong>0</strong><small>Menunggu CEO</small></article>
+      <article class="stat"><span>OUTPUTS</span><strong>0</strong><small>Belum ada output</small></article>
+    </section>
+    <section class="panel office-panel">
+      <div class="section-head"><div><p class="eyebrow">VIRTUAL OFFICE</p><h2>Agency floor</h2></div><span class="tag">3D MODULE: PLANNED</span></div>
+      <div class="office-preview">
+        <div class="floor-grid"></div>
+        <div class="office-copy"><div class="orbit">ADC</div><h3>Virtual Office</h3><p>Stylized 3D office akan diintegrasikan pada fase A4. Fondasi ini belum menampilkan animasi 3D.</p></div>
+        <div class="room room-a">MANAGEMENT</div><div class="room room-b">PRODUCT STUDIO</div><div class="room room-c">CREATIVE STUDIO</div>
+      </div>
+    </section>
+    <section class="two-col">
+      <article class="panel"><div class="section-head"><div><p class="eyebrow">WORKFORCE</p><h2>Agent directory</h2></div><span class="tag">12 ROLES</span></div><div id="agentList" class="agent-list"></div></article>
+      <article class="panel"><div class="section-head"><div><p class="eyebrow">SYSTEM ROADMAP</p><h2>Build status</h2></div></div><ol class="roadmap"><li class="done"><b>Foundation & governance</b><small>Constitution, Blueprint, PRD, RBAC baseline</small></li><li class="current"><b>PWA foundation</b><small>Current milestone — A0</small></li><li><b>Identity & RBAC</b><small>CEO and Guest access controls</small></li><li><b>Core operations</b><small>Agents, tasks, chat, approvals, outputs</small></li><li><b>AI integration</b><small>Server-side provider adapter</small></li><li><b>Stylized 3D office</b><small>Three.js and real activity states</small></li></ol></article>
+    </section>
+    <section class="panel notice"><b>Security & implementation notice</b><p>Belum ada login, database, AI API, chat backend, atau kontrol RBAC aktif pada build ini. Jangan masukkan data rahasia. API key tidak boleh ditambahkan ke file frontend.</p></section>
+  </main>
+  <nav class="bottom-nav"><a class="active" href="#top">Overview</a><a href="#agentList">Agents</a><a href="#roadmap">Projects</a><a href="#settings">Settings</a></nav>
+  <script src="./app.js"></script>
+</body>
+</html>
