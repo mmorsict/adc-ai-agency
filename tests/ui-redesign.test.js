@@ -40,6 +40,18 @@ test('mobile navigation exposes exactly five groups and keeps Profile inside Set
   }
 });
 
+test('each category keeps its module destinations accessible through compact subnavigation', () => {
+  const app = read('app.js');
+  const css = read('ui-redesign.css');
+  assert.ok(app.includes('function renderCategorySubnav(route)'));
+  assert.ok(app.includes('renderCategorySubnav(route) + renderer()'));
+  for (const group of ['home','projects','business','agents','settings']) {
+    assert.ok(app.includes(group + ': [['), 'missing subnavigation group: ' + group);
+  }
+  assert.ok(css.includes('.category-subnav'));
+  assert.ok(css.includes('overflow-x:auto'));
+});
+
 test('redesign markup and service worker contain no escaped newline artifacts', () => {
   const html = read('index.html');
   const worker = read('sw.js');
