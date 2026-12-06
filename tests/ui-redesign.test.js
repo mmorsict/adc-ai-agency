@@ -23,7 +23,10 @@ test('mobile navigation has five primary positions and retains all 15 routes', (
   const navEnd = html.indexOf('</nav>', navStart);
   assert.ok(navStart >= 0 && navEnd > navStart, 'mobile navigation exists');
   const navMarkup = html.slice(navStart, navEnd);
-  const directLinks = [...navMarkup.matchAll(/<a\s+href=/g)];
+  const moreIndex = navMarkup.indexOf('<details class="nav-more">');
+  assert.ok(moreIndex > 0, 'More menu exists');
+  const primaryNav = navMarkup.slice(0, moreIndex);
+  const directLinks = [...primaryNav.matchAll(/<a\s+href=/g)];
   assert.equal(directLinks.length, 4, 'four direct destinations plus the More menu make five positions');
   const routes = [...html.matchAll(/data-route="([^"]+)"/g)].map(match => match[1]);
   const unique = new Set(routes);
