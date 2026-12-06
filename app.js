@@ -199,15 +199,21 @@ function renderAgents() {
     '<label>Department<input name="department" placeholder="Departemen" required></label></div>' +
     '<div class="agent-profile-grid">' + profileEditor(null, 'profile_') + '</div>';
   const sections = groups.map(function (group) {
-    const list = db.agents.filter(function (a) { return a.status === group[1]; });
+    const list = db.agents.filter(function (agent) { return agent.status === group[1]; });
     return card(group[0] + ' (' + list.length + ')', list.length
       ? list.map(renderAgentCard).join('') : '<p class="muted">Belum ada Agent.</p>');
   }).join('');
-  return page('AI Agents', 'Dynamic Agent Management · ID berurutan dan tidak digunakan ulang. Data saat ini tersimpan lokal di browser perangkat ini.',
-    card('Add New Agent', '<form id="agentCreateForm">' + fields +
-      '<button class="button" type="submit">Create Agent as Draft</button></form>' +
-      '<p class="muted">ID berikutnya: ' + nextId + '. Agent baru dimulai sebagai DRAFT.</p>') +
-    sections + card('Lifecycle safety', '<div class="notice">Hard Delete dikunci sampai backend, authentication/RBAC, rekonsiliasi task, dan perlindungan referensi historis tersedia.</div>'));
+  return page('AI Agents', 'Daftar Agent, status lifecycle, memory dan keselamatan. Agent baru selalu dimulai sebagai DRAFT.',
+    '<div class="agent-toolbar"><span class="muted">12 Agent awal · CEO approval tetap wajib untuk aktivasi.</span>' +
+    '<button class="button" type="button" data-open-agent-form aria-label="Add New Agent">＋ Add New Agent</button></div>' +
+    sections + card('Lifecycle safety', '<div class="notice">Hard Delete dikunci sampai backend, authentication/RBAC, rekonsiliasi task, dan perlindungan referensi historis tersedia.</div>') +
+    '<div class="modal-backdrop" id="agentCreateModal" hidden><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">' +
+    '<div class="modal-head"><div><p class="eyebrow">AGENTS / NEW RECORD</p><h2 id="agentModalTitle">Add New Agent</h2></div>' +
+    '<button type="button" class="icon-button" data-close-agent-form aria-label="Close">×</button></div>' +
+    '<form id="agentCreateForm">' + fields + '<div class="modal-actions"><button type="button" class="secondary-button" data-close-agent-form>Cancel</button>' +
+    '<button class="button" type="submit">Create Agent as Draft</button></div></form>' +
+    '<p class="muted">ID berikutnya: ' + nextId + '. Semua 14 bagian profil tetap menggunakan urutan yang berlaku.</p></section></div>'
+  );
 }
 function renderProjects() {
   const rows = db.projects.map(function (item, index) {
@@ -313,15 +319,26 @@ function renderBusinessIntelligence() {
 }
 
 function renderVirtualOffice() {
-  return page('Virtual Office', 'Department preview only. 3D and live avatar status belum tersedia.',
-    card('Agency floor',
+  return page('Virtual Office', 'Home interface ADC. Tampilan divisi saat ini masih berupa preview 2D; 3D dan live avatar belum tersedia.',
+    '<div class="office-stage">' +
+      '<div class="office-stage-head"><div><p class="eyebrow">ADC / HOME</p><h2>Agency floor</h2><p class="muted">Pilih divisi untuk melihat area kerja.</p></div>' +
+      '<span class="status-chip">PREVIEW MODE</span></div>' +
       '<div class="office-grid">' +
-        '<div>EXECUTIVE &amp; OPERATIONS<br>AG-001 · AG-010 · AG-011</div>' +
-        '<div>DIGITAL PRODUCT STUDIO<br>AG-003 · AG-004</div>' +
-        '<div>MEDIA &amp; MARKETING<br>AG-002 · AG-005 · AG-006 · AG-012</div>' +
-        '<div>CREATIVE &amp; ANIMATION<br>AG-007 · AG-008 · AG-009</div>' +
-      '</div>'
-    )
+        '<div data-office="executive">EXECUTIVE &amp; OPERATIONS<br><small>AG-001 · AG-010 · AG-011</small></div>' +
+        '<div data-office="product">DIGITAL PRODUCT STUDIO<br><small>AG-003 · AG-004</small></div>' +
+        '<div data-office="media">MEDIA &amp; MARKETING<br><small>AG-002 · AG-005 · AG-006 · AG-012</small></div>' +
+        '<div data-office="creative">CREATIVE &amp; ANIMATION<br><small>AG-007 · AG-008 · AG-009</small></div>' +
+      '</div>' +
+      '<div class="office-controls"><button type="button" class="glass-icon-button" data-action="camera-menu" aria-label="Pilih kamera">⌖ <span>Camera view</span></button>' +
+      '<button type="button" class="glass-icon-button" data-action="roomchat" aria-label="Open AI and CEO Roomchat">▤ <span>Roomchat</span></button></div>' +
+      '<div class="camera-menu" id="cameraMenu" hidden><b>Camera view</b><button type="button" data-camera="all">Show all office</button>' +
+      '<button type="button" data-camera="executive">Executive & Operations</button><button type="button" data-camera="product">Digital Product Studio</button>' +
+      '<button type="button" data-camera="media">Media & Marketing</button><button type="button" data-camera="creative">Creative & Animation</button></div>' +
+      '<div class="modal-backdrop" id="roomchatModal" hidden><section class="modal-panel compact-modal" role="dialog" aria-modal="true" aria-labelledby="roomchatTitle">' +
+      '<div class="modal-head"><div><p class="eyebrow">HOME / COMMUNICATION</p><h2 id="roomchatTitle">AI & CEO Roomchat</h2></div><button type="button" class="icon-button" data-close-modal="roomchatModal" aria-label="Close">×</button></div>' +
+      '<div class="notice">Roomchat belum terhubung ke backend atau AI runtime. Pesan, instruksi tugas, dan revisi belum dikirim atau disimpan.</div>' +
+      '<p class="muted">Konsep ruang bersama CEO dan seluruh Agent akan mengikuti otoritas, izin, audit, privasi, dan Human-in-the-Loop ADC.</p></section></div>' +
+    '</div>'
   );
 }
 
@@ -363,6 +380,16 @@ function renderBackup() {
   );
 }
 
+function renderProfile() {
+  return page('Profile', 'Informasi profil pengguna dan status akun.',
+    card('User profile',
+      '<div class="profile-summary"><div class="profile-avatar">CEO</div><div><b>CEO / Workspace Owner</b><p class="muted">Role yang ditampilkan sebagai label workspace, bukan hasil autentikasi server.</p></div></div>' +
+      '<div class="profile-details"><div><span>Login email</span><b>Belum tersedia — autentikasi belum diimplementasikan</b></div>' +
+      '<div><span>Session</span><b>Local prototype · no authenticated session</b></div></div>' +
+      '<div class="notice">Jangan masukkan kredensial atau rahasia ke aplikasi ini. Login email baru dapat ditampilkan setelah autentikasi server tersedia.</div>'
+    )
+  );
+}
 function renderSettings() {
   return page('Settings', 'Pengaturan lokal dan status kemampuan sistem.',
     card('Company settings',
@@ -383,9 +410,9 @@ function renderSettings() {
 }
 
 function render() {
-  const route = location.hash.slice(1) || 'overview';
+  const route = location.hash.slice(1) || 'virtual-office';
   const pages = {
-    overview: renderOverview, agents: renderAgents, projects: renderProjects,
+    overview: renderOverview, profile: renderProfile, agents: renderAgents, projects: renderProjects,
     outputs: renderOutputs, approvals: renderApprovals, knowledge: renderKnowledge,
     notifications: renderNotifications, activity: renderActivity,
     'business-intelligence': renderBusinessIntelligence,
@@ -399,9 +426,63 @@ function render() {
   document.querySelectorAll('[data-route]').forEach(function (link) {
     link.classList.toggle('active', link.dataset.route === route);
   });
+  const categoryFor = {
+    overview: 'home', 'virtual-office': 'home', notifications: 'home', automation: 'home',
+    projects: 'projects', approvals: 'projects', outputs: 'projects',
+    'business-intelligence': 'business',
+    agents: 'agents', 'agent-memory': 'agents',
+    profile: 'settings', activity: 'settings', knowledge: 'settings',
+    'ceo-control': 'settings', backup: 'settings', settings: 'settings'
+  };
+  document.querySelectorAll('.bottom-nav [data-category]').forEach(function (link) {
+    link.classList.toggle('active', link.dataset.category === (categoryFor[route] || 'home'));
+  });
 }
 
 document.addEventListener('click', function (event) {
+  const openAgentForm = event.target.closest('[data-open-agent-form]');
+  if (openAgentForm) {
+    const modal = document.getElementById('agentCreateModal');
+    if (modal) { modal.hidden = false; const first = modal.querySelector('input[name="customName"]'); if (first) first.focus(); }
+    return;
+  }
+  if (event.target.closest('[data-close-agent-form]')) {
+    const modal = document.getElementById('agentCreateModal');
+    if (modal) modal.hidden = true;
+    return;
+  }
+  const cameraButton = event.target.closest('[data-action="camera-menu"]');
+  if (cameraButton) {
+    const menu = document.getElementById('cameraMenu');
+    if (menu) menu.hidden = !menu.hidden;
+    return;
+  }
+  const cameraChoice = event.target.closest('[data-camera]');
+  if (cameraChoice) {
+    const selected = cameraChoice.dataset.camera;
+    document.querySelectorAll('[data-office]').forEach(function (office) {
+      office.classList.toggle('office-selected', selected !== 'all' && office.dataset.office === selected);
+      office.classList.toggle('office-dimmed', selected !== 'all' && office.dataset.office !== selected);
+    });
+    const menu = document.getElementById('cameraMenu');
+    if (menu) menu.hidden = true;
+    return;
+  }
+  if (event.target.closest('[data-action="roomchat"]')) {
+    const modal = document.getElementById('roomchatModal');
+    if (modal) modal.hidden = false;
+    return;
+  }
+  const closeModal = event.target.closest('[data-close-modal]');
+  if (closeModal) {
+    const modal = document.getElementById(closeModal.dataset.closeModal);
+    if (modal) modal.hidden = true;
+    return;
+  }
+  if (event.target.classList && event.target.classList.contains('modal-backdrop')) {
+    event.target.hidden = true;
+    return;
+  }
   const agentButton = event.target.closest('[data-agent-action]');
   if (agentButton) {
     const agent = db.agents.find(function (item) { return item.id === agentButton.dataset.agentId; });
