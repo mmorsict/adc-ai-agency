@@ -1,2 +1,7 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="38" fill="#101827"/><rect x="22" y="22" width="148" height="148" rx="30" fill="#172b46" stroke="#78a9ff" stroke-width="3"/><text x="96" y="119" text-anchor="middle" font-family="Arial" font-size="86" font-weight="700" fill="#c6dcff">A</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#354B60"/><stop offset=".55" stop-color="#7394AC"/><stop offset="1" stop-color="#B8D0DE"/></linearGradient><radialGradient id="shine" cx=".18" cy=".08" r=".9"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="192" height="192" rx="44" fill="#F0F5F7"/>
+  <rect x="13" y="13" width="166" height="166" rx="39" fill="url(#glass)" stroke="#fff" stroke-opacity=".92" stroke-width="3"/>
+  <rect x="13" y="13" width="166" height="166" rx="39" fill="url(#shine)"/>
+  <path d="M57 137 91 53c2-5 8-5 10 0l34 84M70 105h52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
