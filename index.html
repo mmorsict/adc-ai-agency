@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#F0F5F7">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css">\n  <link rel="stylesheet" href="./ui-redesign.css">
   <title>ADC — Agency HQ</title>
 </head>
 <body>
@@ -39,22 +39,37 @@
     </aside>
     <main id="mainContent"></main>
   </div>
-  <nav class="bottom-nav" aria-label="Navigasi modul ADC">
-    <a href="#overview" data-route="overview">Overview</a>
-    <a href="#agents" data-route="agents">Agents</a>
-    <a href="#projects" data-route="projects">Projects</a>
-    <a href="#virtual-office" data-route="virtual-office">Virtual Office</a>
-    <a href="#outputs" data-route="outputs">Output Library</a>
-    <a href="#business-intelligence" data-route="business-intelligence">Business Intelligence</a>
-    <a href="#approvals" data-route="approvals">Approval Center</a>
-    <a href="#knowledge" data-route="knowledge">Knowledge Base</a>
-    <a href="#notifications" data-route="notifications">Notifications</a>
-    <a href="#activity" data-route="activity">Activity Logs</a>
-    <a href="#automation" data-route="automation">Automation Center</a>
-    <a href="#ceo-control" data-route="ceo-control">CEO Control</a>
-    <a href="#agent-memory" data-route="agent-memory">Agent Memory</a>
-    <a href="#backup" data-route="backup">Backup &amp; Export</a>
-    <a href="#settings" data-route="settings">Settings</a>
+  <nav class="bottom-nav" aria-label="Navigasi utama ADC">
+    <a href="#overview" data-route="overview" aria-label="Overview">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5H3.5z"/><path d="M9 20.5v-6h6v6"/></svg><span>Home</span>
+    </a>
+    <a href="#agents" data-route="agents" aria-label="Agents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.4-3.5 2.4-5.3 6.2-5.3s5.8 1.8 6.2 5.3M16 5.2a3.1 3.1 0 0 1 0 5.9M17 14.8c2.5.4 3.8 2.1 4.2 5.2"/></svg><span>Agents</span>
+    </a>
+    <a href="#projects" data-route="projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h7l2 2h9v10H3z"/><path d="M3 7.5V5h7l2 2.5"/></svg><span>Projects</span>
+    </a>
+    <a href="#approvals" data-route="approvals" aria-label="Approvals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l4 4v13H5v-17z"/><path d="M15 3.5v4h4M8 14l2.5 2.5L16 11"/></svg><span>Approve</span>
+    </a>
+    <details class="nav-more">
+      <summary aria-label="More modules">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>More</span>
+      </summary>
+      <div class="nav-more-menu">
+        <a href="#virtual-office" data-route="virtual-office">Virtual Office</a>
+        <a href="#outputs" data-route="outputs">Output Library</a>
+        <a href="#business-intelligence" data-route="business-intelligence">Business Intelligence</a>
+        <a href="#knowledge" data-route="knowledge">Knowledge Base</a>
+        <a href="#notifications" data-route="notifications">Notifications</a>
+        <a href="#activity" data-route="activity">Activity Logs</a>
+        <a href="#automation" data-route="automation">Automation Center</a>
+        <a href="#ceo-control" data-route="ceo-control">CEO Control Center</a>
+        <a href="#agent-memory" data-route="agent-memory">Agent Memory</a>
+        <a href="#backup" data-route="backup">Backup &amp; Export</a>
+        <a href="#settings" data-route="settings">Settings</a>
+      </div>
+    </details>
   </nav>
   <script src="./app.js"></script>
 </body>
