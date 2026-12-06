@@ -1,4 +1,4 @@
-const CACHE = 'adc-hq-shell-v05-liquid-glass-resort';
+const CACHE = 'adc-hq-shell-v06-five-groups-profile-settings';
 const ASSETS = [
   './',
   './index.html',
