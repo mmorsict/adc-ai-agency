@@ -25,7 +25,7 @@ test('mobile navigation exposes exactly five groups and keeps Profile inside Set
   const navMarkup = html.slice(navStart, navEnd);
   const categories = [...navMarkup.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(categories, ['home','projects','business','agents','settings']);
-  assert.equal((navMarkup.match(/<a\\s/g) || []).length, 5, 'exactly five primary navigation links');
+  assert.equal((navMarkup.match(/<a\s/g) || []).length, 5, 'exactly five primary navigation links');
   const sidebarStart = html.indexOf('<nav id="sideNav"');
   const sidebarEnd = html.indexOf('</nav>', sidebarStart);
   const sidebar = html.slice(sidebarStart, sidebarEnd);
