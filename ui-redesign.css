@@ -77,10 +77,7 @@ a{ -webkit-tap-highlight-color:transparent }
   border:1px solid transparent;border-radius:13px;color:#425B6E;
   font-size:12px;font-weight:550;text-decoration:none;transition:background .2s,border-color .2s,color .2s
 }
-.sidebar nav a:before{content:none!important;display:none
-  content:"";width:6px;height:6px;flex:0 0 6px;border:1.5px solid #7394AC;border-radius:50%;
-  opacity:.8
-}
+.sidebar nav a:before{content:none!important;display:none}
 .sidebar nav a .nav-icon,.nav-more-menu a .nav-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .sidebar nav a span{min-width:0}
 .sidebar nav a:hover{background:rgba(255,255,255,.65);border-color:rgba(255,255,255,.8);color:var(--adc-ink)}
