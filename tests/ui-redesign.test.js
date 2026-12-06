@@ -19,9 +19,11 @@ test('clear liquid glass stylesheet is loaded and precached', () => {
 
 test('mobile navigation has five primary positions and retains all 15 routes', () => {
   const html = read('index.html');
-  const nav = html.match(/<nav class="bottom-nav"[\\s\\S]*?<\\/nav>/);
-  assert.ok(nav, 'mobile navigation exists');
-  const directLinks = [...nav[0].matchAll(/<a\\s+href=/g)];
+  const navStart = html.indexOf('<nav class="bottom-nav"');
+  const navEnd = html.indexOf('</nav>', navStart);
+  assert.ok(navStart >= 0 && navEnd > navStart, 'mobile navigation exists');
+  const navMarkup = html.slice(navStart, navEnd);
+  const directLinks = [...navMarkup.matchAll(/<a\\s+href=/g)];
   assert.equal(directLinks.length, 4, 'four direct destinations plus the More menu make five positions');
   const routes = [...html.matchAll(/data-route="([^"]+)"/g)].map(match => match[1]);
   const unique = new Set(routes);
