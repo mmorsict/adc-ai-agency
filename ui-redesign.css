@@ -81,7 +81,9 @@ a{ -webkit-tap-highlight-color:transparent }
   content:"";width:6px;height:6px;flex:0 0 6px;border:1.5px solid #7394AC;border-radius:50%;
   opacity:.8
 }
-.sidebar nav a .nav-icon,.nav-more-menu a .nav-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.9}\n.sidebar nav a span{min-width:0}\n.sidebar nav a:hover{background:rgba(255,255,255,.65);border-color:rgba(255,255,255,.8);color:var(--adc-ink)}
+.sidebar nav a .nav-icon,.nav-more-menu a .nav-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.sidebar nav a span{min-width:0}
+.sidebar nav a:hover{background:rgba(255,255,255,.65);border-color:rgba(255,255,255,.8);color:var(--adc-ink)}
 .sidebar nav a.active{
   color:#173B55;background:linear-gradient(120deg,rgba(255,255,255,.94),rgba(211,230,240,.76));
   border-color:rgba(255,255,255,.95);box-shadow:0 5px 16px rgba(53,75,96,.08),inset 0 1px rgba(255,255,255,.95)
