@@ -17,22 +17,39 @@ test('clear liquid glass stylesheet is loaded and precached', () => {
   }
 });
 
-test('mobile navigation has five primary positions and retains all 15 routes', () => {
+test('mobile navigation exposes exactly five groups and keeps Profile inside Settings', () => {
   const html = read('index.html');
   const navStart = html.indexOf('<nav class="bottom-nav"');
   const navEnd = html.indexOf('</nav>', navStart);
   assert.ok(navStart >= 0 && navEnd > navStart, 'mobile navigation exists');
   const navMarkup = html.slice(navStart, navEnd);
-  const moreIndex = navMarkup.indexOf('<details class="nav-more">');
-  assert.ok(moreIndex > 0, 'More menu exists');
-  const primaryNav = navMarkup.slice(0, moreIndex);
-  const directLinks = [...primaryNav.matchAll(/<a\s+href=/g)];
-  assert.equal(directLinks.length, 4, 'four direct destinations plus the More menu make five positions');
+  const categories = [...navMarkup.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(categories, ['home','projects','business','agents','settings']);
+  assert.equal((navMarkup.match(/<a\s/g) || []).length, 5, 'exactly five primary navigation links');
+  const sidebarStart = html.indexOf('<nav id="sideNav"');
+  const sidebarEnd = html.indexOf('</nav>', sidebarStart);
+  const sidebar = html.slice(sidebarStart, sidebarEnd);
+  const profileIndex = sidebar.indexOf('data-route="profile"');
+  const settingsIndex = sidebar.indexOf('SETTINGS');
+  assert.ok(profileIndex > settingsIndex, 'Profile is nested in Settings group');
+  assert.equal((sidebar.match(/data-route="profile"/g) || []).length, 1, 'Profile appears once');
+  assert.ok(!navMarkup.includes('Profile'), 'Profile is not a top-level category');
   const routes = [...html.matchAll(/data-route="([^"]+)"/g)].map(match => match[1]);
-  const unique = new Set(routes);
-  for (const route of ['overview','agents','projects','virtual-office','outputs','business-intelligence','approvals','knowledge','notifications','activity','automation','ceo-control','agent-memory','backup','settings']) {
-    assert.ok(unique.has(route), 'missing route: ' + route);
+  for (const route of ['overview','agents','projects','virtual-office','outputs','business-intelligence','approvals','knowledge','notifications','activity','automation','ceo-control','agent-memory','backup','settings','profile']) {
+    assert.ok(routes.includes(route), 'missing route: ' + route);
   }
+});
+
+test('each category keeps its module destinations accessible through compact subnavigation', () => {
+  const app = read('app.js');
+  const css = read('ui-redesign.css');
+  assert.ok(app.includes('function renderCategorySubnav(route)'));
+  assert.ok(app.includes('renderCategorySubnav(route) + renderer()'));
+  for (const group of ['home','projects','business','agents','settings']) {
+    assert.ok(app.includes(group + ': [['), 'missing subnavigation group: ' + group);
+  }
+  assert.ok(css.includes('.category-subnav'));
+  assert.ok(css.includes('overflow-x:auto'));
 });
 
 test('redesign markup and service worker contain no escaped newline artifacts', () => {
@@ -41,5 +58,5 @@ test('redesign markup and service worker contain no escaped newline artifacts', 
   const escapedNewline = String.fromCharCode(92) + 'n';
   assert.ok(!html.includes(escapedNewline));
   assert.ok(!worker.includes(escapedNewline));
-  assert.ok(worker.includes('adc-hq-shell-v05-liquid-glass-resort'));
+  assert.ok(worker.includes('adc-hq-shell-v06-five-groups-profile-settings'));
 });
