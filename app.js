@@ -409,6 +409,26 @@ function renderSettings() {
   );
 }
 
+function renderCategorySubnav(route) {
+  const groups = {
+    home: [['virtual-office','Virtual Office'],['overview','Overview'],['notifications','Notifications'],['automation','Automation']],
+    projects: [['projects','Project Tracker'],['approvals','CEO Approval'],['outputs','Output Library']],
+    business: [['business-intelligence','Finance & Transactions']],
+    agents: [['agents','Agents List'],['agent-memory','Agents Memory']],
+    settings: [['profile','Profile'],['activity','Logs Activity'],['knowledge','Knowledge Base'],['ceo-control','CEO Control'],['backup','Backups & Export'],['settings','Company & System Settings']]
+  };
+  const category = {
+    overview:'home','virtual-office':'home',notifications:'home',automation:'home',
+    projects:'projects',approvals:'projects',outputs:'projects',
+    'business-intelligence':'business',agents:'agents','agent-memory':'agents',
+    profile:'settings',activity:'settings',knowledge:'settings','ceo-control':'settings',backup:'settings',settings:'settings'
+  }[route] || 'home';
+  return '<nav class="category-subnav" aria-label="' + category + ' modules">' +
+    groups[category].map(function (item) {
+      return '<a href="#' + item[0] + '" class="' + (route === item[0] ? 'active' : '') + '">' + item[1] + '</a>';
+    }).join('') + '</nav>';
+}
+
 function render() {
   const route = location.hash.slice(1) || 'virtual-office';
   const pages = {
@@ -422,7 +442,7 @@ function render() {
   };
   const renderer = pages[route] || renderSettings;
   const main = document.getElementById('mainContent');
-  if (main) main.innerHTML = renderer();
+  if (main) main.innerHTML = renderCategorySubnav(route) + renderer();
   document.querySelectorAll('[data-route]').forEach(function (link) {
     link.classList.toggle('active', link.dataset.route === route);
   });
