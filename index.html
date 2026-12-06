@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#F0F5F7">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./ui-redesign.css">
   <title>ADC — Agency HQ</title>
 </head>
 <body>
@@ -18,43 +19,58 @@
     <aside class="sidebar">
       <b class="sidebar-label">WORKSPACE</b>
       <nav id="sideNav">
-        <a href="#overview" data-route="overview">Overview</a>
-        <a href="#agents" data-route="agents">Agents</a>
-        <a href="#projects" data-route="projects">Projects</a>
-        <a href="#virtual-office" data-route="virtual-office">Virtual Office</a>
-        <a href="#outputs" data-route="outputs">Output Library</a>
-        <a href="#business-intelligence" data-route="business-intelligence">Business Intelligence</a>
-        <a href="#approvals" data-route="approvals">Approval Center</a>
-        <a href="#knowledge" data-route="knowledge">Knowledge Base</a>
-        <a href="#notifications" data-route="notifications">Notifications</a>
-        <a href="#activity" data-route="activity">Activity Logs</a>
-        <a href="#automation" data-route="automation">Automation Center</a>
+        <a href="#overview" data-route="overview"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg><span>Overview</span></a>
+        <a href="#agents" data-route="agents"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2-5 6-5s6 1.8 6 5M16 5a3 3 0 0 1 0 6M17 15c2.5.4 4 2 4 5"/></svg><span>Agents</span></a>
+        <a href="#projects" data-route="projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3z"/><path d="M3 7V5h7l2 2"/></svg><span>Projects</span></a>
+        <a href="#virtual-office" data-route="virtual-office"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14z"/><path d="M8 21v-6h8v6M8 9h.01M16 9h.01"/></svg><span>Virtual Office</span></a>
+        <a href="#outputs" data-route="outputs"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3z"/><path d="M15 3v5h4M8 13h8M8 17h6"/></svg><span>Output Library</span></a>
+        <a href="#business-intelligence" data-route="business-intelligence"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2"/><path d="m3 8 6-4 6 5 6-6"/></svg><span>Business Intelligence</span></a>
+        <a href="#approvals" data-route="approvals"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3z"/><path d="M15 3v5h4M8 14l2.5 2.5L16 11"/></svg><span>Approval Center</span></a>
+        <a href="#knowledge" data-route="knowledge"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c4-1.5 6.5-.5 9 1.5v14c-2.5-2-5-3-9-1.5z"/><path d="M21 5.5c-4-1.5-6.5-.5-9 1.5v14c2.5-2 5-3 9-1.5z"/></svg><span>Knowledge Base</span></a>
+        <a href="#notifications" data-route="notifications"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></a>
+        <a href="#activity" data-route="activity"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Activity Logs</span></a>
+        <a href="#automation" data-route="automation"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 1-2l-2-1 1-2-3-2-1 2h-2l-1-2-3 1v2L7 10l-2-1-2 3 2 1v2l-2 1 2 3 2-1 2 1v2h4v-2l2-1 2 1 2-3-2-1z"/></svg><span>Automation Center</span></a>
         <b class="sidebar-label">GOVERNANCE</b>
-        <a href="#ceo-control" data-route="ceo-control">CEO Control Center</a>
-        <a href="#agent-memory" data-route="agent-memory">Agent Memory</a>
-        <a href="#backup" data-route="backup">Backup &amp; Export</a>
-        <a href="#settings" data-route="settings">Settings</a>
+        <a href="#ceo-control" data-route="ceo-control"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>CEO Control Center</span></a>
+        <a href="#agent-memory" data-route="agent-memory"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/></svg><span>Agent Memory</span></a>
+        <a href="#backup" data-route="backup"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/></svg><span>Backup &amp; Export</span></a>
+        <a href="#settings" data-route="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13h2v-2h-2l-1-3 1-1-2-2-1 1-3-1V3h-2v2l-3 1-1-1-2 2 1 1-1 3H3v2h2l1 3-1 1 2 2 1-1 3 1v2h2v-2l3-1 1 1 2-2-1-1z"/></svg><span>Settings</span></a>
       </nav>
       <small class="sidebar-foot">CEO-controlled · Human-in-the-loop</small>
     </aside>
     <main id="mainContent"></main>
   </div>
-  <nav class="bottom-nav" aria-label="Navigasi modul ADC">
-    <a href="#overview" data-route="overview">Overview</a>
-    <a href="#agents" data-route="agents">Agents</a>
-    <a href="#projects" data-route="projects">Projects</a>
-    <a href="#virtual-office" data-route="virtual-office">Virtual Office</a>
-    <a href="#outputs" data-route="outputs">Output Library</a>
-    <a href="#business-intelligence" data-route="business-intelligence">Business Intelligence</a>
-    <a href="#approvals" data-route="approvals">Approval Center</a>
-    <a href="#knowledge" data-route="knowledge">Knowledge Base</a>
-    <a href="#notifications" data-route="notifications">Notifications</a>
-    <a href="#activity" data-route="activity">Activity Logs</a>
-    <a href="#automation" data-route="automation">Automation Center</a>
-    <a href="#ceo-control" data-route="ceo-control">CEO Control</a>
-    <a href="#agent-memory" data-route="agent-memory">Agent Memory</a>
-    <a href="#backup" data-route="backup">Backup &amp; Export</a>
-    <a href="#settings" data-route="settings">Settings</a>
+  <nav class="bottom-nav" aria-label="Navigasi utama ADC">
+    <a href="#overview" data-route="overview" aria-label="Overview">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5H3.5z"/><path d="M9 20.5v-6h6v6"/></svg><span>Home</span>
+    </a>
+    <a href="#agents" data-route="agents" aria-label="Agents">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.4-3.5 2.4-5.3 6.2-5.3s5.8 1.8 6.2 5.3M16 5.2a3.1 3.1 0 0 1 0 5.9M17 14.8c2.5.4 3.8 2.1 4.2 5.2"/></svg><span>Agents</span>
+    </a>
+    <a href="#projects" data-route="projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h7l2 2h9v10H3z"/><path d="M3 7.5V5h7l2 2.5"/></svg><span>Projects</span>
+    </a>
+    <a href="#approvals" data-route="approvals" aria-label="Approvals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l4 4v13H5v-17z"/><path d="M15 3.5v4h4M8 14l2.5 2.5L16 11"/></svg><span>Approve</span>
+    </a>
+    <details class="nav-more">
+      <summary aria-label="More modules">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>More</span>
+      </summary>
+      <div class="nav-more-menu">
+        <a href="#virtual-office" data-route="virtual-office"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V7l9-4 9 4v14z"/><path d="M8 21v-6h8v6M8 9h.01M16 9h.01"/></svg><span>Virtual Office</span></a>
+        <a href="#outputs" data-route="outputs"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3z"/><path d="M15 3v5h4M8 13h8M8 17h6"/></svg><span>Output Library</span></a>
+        <a href="#business-intelligence" data-route="business-intelligence"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2"/><path d="m3 8 6-4 6 5 6-6"/></svg><span>Business Intelligence</span></a>
+        <a href="#knowledge" data-route="knowledge"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c4-1.5 6.5-.5 9 1.5v14c-2.5-2-5-3-9-1.5z"/><path d="M21 5.5c-4-1.5-6.5-.5-9 1.5v14c2.5-2 5-3 9-1.5z"/></svg><span>Knowledge Base</span></a>
+        <a href="#notifications" data-route="notifications"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notifications</span></a>
+        <a href="#activity" data-route="activity"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Activity Logs</span></a>
+        <a href="#automation" data-route="automation"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 1-2l-2-1 1-2-3-2-1 2h-2l-1-2-3 1v2L7 10l-2-1-2 3 2 1v2l-2 1 2 3 2-1 2 1v2h4v-2l2-1 2 1 2-3-2-1z"/></svg><span>Automation Center</span></a>
+        <a href="#ceo-control" data-route="ceo-control"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span>CEO Control Center</span></a>
+        <a href="#agent-memory" data-route="agent-memory"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 13h5"/></svg><span>Agent Memory</span></a>
+        <a href="#backup" data-route="backup"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v4h16v-4"/></svg><span>Backup &amp; Export</span></a>
+        <a href="#settings" data-route="settings"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13h2v-2h-2l-1-3 1-1-2-2-1 1-3-1V3h-2v2l-3 1-1-1-2 2 1 1-1 3H3v2h2l1 3-1 1 2 2 1-1 3 1v2h2v-2l3-1 1 1 2-2-1-1z"/></svg><span>Settings</span></a>
+      </div>
+    </details>
   </nav>
   <script src="./app.js"></script>
 </body>

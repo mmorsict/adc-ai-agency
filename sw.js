@@ -1,8 +1,9 @@
-const CACHE = 'adc-hq-shell-v04-agent-management';
+const CACHE = 'adc-hq-shell-v05-liquid-glass-resort';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './ui-redesign.css',
   './app.js',
   './manifest.webmanifest',
   './icons/icon-192.svg',
