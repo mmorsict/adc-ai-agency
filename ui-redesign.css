@@ -259,3 +259,107 @@ tr:last-child td{border-bottom:0}
   .quick-grid{grid-template-columns:1fr}
   .bottom-nav{width:calc(100% - 18px)}
 }
+
+
+/* Five-group information architecture + refined liquid gradient */
+body{
+  background-size:160% 160%;
+  animation:adc-liquid-drift 24s ease-in-out infinite alternate;
+}
+@keyframes adc-liquid-drift{
+  0%{background-position:0% 0%}
+  50%{background-position:70% 35%}
+  100%{background-position:100% 80%}
+}
+.sidebar nav{gap:13px}
+.nav-group{display:grid;gap:3px}
+.nav-group .sidebar-label{padding:8px 12px 5px}
+.nav-glyph{
+  width:18px;height:18px;display:inline-grid;place-items:center;flex:0 0 18px;
+  color:#527D98;font-size:17px;line-height:1
+}
+.bottom-nav .bottom-glyph{font-size:21px;line-height:1}
+.bottom-nav>a{min-width:0}
+.bottom-nav>a.active{color:#174E76}
+.agent-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.agent-toolbar .button{min-width:148px}
+.modal-backdrop[hidden],.camera-menu[hidden]{display:none!important}
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;
+  background:rgba(16,24,32,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+}
+.modal-panel{
+  width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;padding:22px;
+  border:1px solid rgba(255,255,255,.92);border-radius:26px;
+  background:rgba(245,250,252,.94);
+  box-shadow:0 28px 90px rgba(16,35,49,.28),inset 0 1px rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(32px) saturate(175%);backdrop-filter:blur(32px) saturate(175%)
+}
+.compact-modal{width:min(520px,100%)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.modal-head h2{margin:0;font-size:22px}
+.icon-button,.secondary-button,.glass-icon-button{
+  min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.95);border-radius:14px;
+  background:rgba(255,255,255,.74);color:#29475D;cursor:pointer;
+  box-shadow:0 5px 15px rgba(35,66,88,.08)
+}
+.icon-button{font-size:24px;line-height:1}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+.secondary-button{padding:10px 16px;font-size:12px;font-weight:650}
+#agentCreateForm .agent-profile-grid{max-height:44vh;overflow:auto;padding:4px 6px 4px 0}
+.office-stage{
+  position:relative;overflow:hidden;padding:clamp(18px,3vw,28px);
+  border:1px solid rgba(255,255,255,.94);border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(205,226,238,.48));
+  box-shadow:var(--adc-shadow);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%)
+}
+.office-stage:before{
+  content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.65),transparent 38%),radial-gradient(ellipse at 80% 70%,rgba(115,148,172,.2),transparent 40%);
+  animation:adc-glass-shimmer 18s ease-in-out infinite alternate
+}
+@keyframes adc-glass-shimmer{from{transform:translate3d(-2%,0,0) rotate(-4deg)}to{transform:translate3d(3%,2%,0) rotate(5deg)}}
+.office-stage>*{position:relative;z-index:1}
+.office-stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.office-stage-head h2{margin:0 0 4px;font-size:20px}
+.office-stage-head .muted{margin:0;font-size:12px}
+.status-chip{padding:6px 10px;border:1px solid rgba(53,75,96,.16);border-radius:999px;background:rgba(255,255,255,.58);font-size:9px;font-weight:750;letter-spacing:.1em;color:#52758E}
+.office-grid div{position:relative;transition:opacity .2s,transform .2s,border-color .2s}
+.office-grid div small{display:inline-block;margin-top:8px;font-size:10px;font-weight:500;letter-spacing:0}
+.office-grid .office-selected{transform:translateY(-2px);border-color:rgba(40,120,184,.55);box-shadow:0 0 0 3px rgba(40,120,184,.12),var(--adc-shadow)}
+.office-grid .office-dimmed{opacity:.36}
+.office-controls{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.glass-icon-button{display:flex;align-items:center;gap:9px;padding:10px 15px;border-radius:16px;font-size:12px;font-weight:650}
+.camera-menu{
+  position:absolute;left:20px;bottom:76px;z-index:5;width:min(280px,calc(100% - 40px));display:grid;gap:5px;
+  padding:13px;border:1px solid rgba(255,255,255,.96);border-radius:20px;
+  background:rgba(247,250,252,.96);box-shadow:0 16px 44px rgba(35,66,88,.18);
+  -webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)
+}
+.camera-menu b{padding:4px 8px 8px;color:#354B60;font-size:12px}
+.camera-menu button{min-height:42px;padding:9px 11px;border:0;border-radius:11px;text-align:left;background:transparent;color:#354B60;font-size:12px;cursor:pointer}
+.camera-menu button:hover{background:rgba(184,208,222,.4)}
+.profile-summary{display:flex;align-items:center;gap:14px;padding:10px 0 18px}
+.profile-avatar{width:54px;height:54px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#354B60,#7394AC,#B8D0DE);color:white;font-weight:750}
+.profile-details{display:grid;gap:10px;margin:4px 0 18px}
+.profile-details>div{display:grid;gap:3px;padding:13px 15px;border:1px solid rgba(53,75,96,.12);border-radius:14px;background:rgba(255,255,255,.48)}
+.profile-details span{color:#647D8D;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.profile-details b{color:#29475D;font-size:12px;font-weight:600}
+@media(max-width:760px){
+  body{background-attachment:scroll;animation-duration:32s}
+  .sidebar nav{gap:12px}
+  .agent-toolbar{align-items:flex-start;flex-direction:column}
+  .agent-toolbar .button{position:fixed;right:20px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:55;min-width:54px;width:54px;height:54px;padding:0;border-radius:50%;font-size:0;box-shadow:0 12px 28px rgba(35,66,88,.24)}
+  .agent-toolbar .button:after{content:"＋";font-size:25px;line-height:1}
+  .modal-backdrop{padding:10px;align-items:end}
+  .modal-panel{max-height:90vh;padding:18px;border-radius:24px 24px 18px 18px}
+  #agentCreateForm .agent-profile-grid{max-height:43vh}
+  .office-stage{padding:17px;border-radius:24px}
+  .office-stage-head{flex-direction:column}
+  .office-controls{margin-top:14px}
+  .glass-icon-button{flex:1;justify-content:center;padding:10px 8px;font-size:11px}
+  .camera-menu{left:10px;bottom:70px;width:calc(100% - 20px)}
+}
+@media(prefers-reduced-motion:reduce){
+  body,.office-stage:before{animation:none!important}
+}
